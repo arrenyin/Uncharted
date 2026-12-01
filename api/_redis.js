@@ -1,8 +1,22 @@
 // Shared helpers for the API routes. Files starting with "_" are not routes on Vercel.
 // Talks to Upstash Redis over its REST API, so there are no npm dependencies.
 
-const BASE = (process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL || '').replace(/\/$/, '');
-const TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN || '';
+// Find the database settings whatever Vercel named them: UPSTASH_REDIS_REST_URL, KV_REST_API_URL,
+// either with a custom prefix (like STORAGE_KV_REST_API_URL), or just a redis:// connection string.
+function findSettings(env) {
+  const keys = Object.keys(env);
+  for (const [urlEnd, tokenEnd] of [['UPSTASH_REDIS_REST_URL', 'UPSTASH_REDIS_REST_TOKEN'], ['KV_REST_API_URL', 'KV_REST_API_TOKEN']]) {
+    const u = keys.find(k => k.endsWith(urlEnd) && env[k]);
+    if (u) { const t = env[u.slice(0, -urlEnd.length) + tokenEnd]; if (t) return [env[u], t]; }
+  }
+  // rediss://default:TOKEN@HOST:6379 -> Upstash's REST endpoint is https://HOST with the same token
+  for (const k of keys.filter(k => /(REDIS_URL|KV_URL)$/.test(k) && env[k])) {
+    try { const u = new URL(env[k]); if (u.password && u.hostname) return ['https://' + u.hostname, decodeURIComponent(u.password)]; } catch {}
+  }
+  return ['', ''];
+}
+const [RAW_BASE, TOKEN] = findSettings(process.env);
+const BASE = RAW_BASE.replace(/\/$/, '');
 
 export const TTL = 60 * 60 * 24 * 35; // keep each day's data for 35 days
 export const ROUNDS = 5;
