@@ -53,7 +53,7 @@ body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-in
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body::after { mix-blend-mode: screen; opacity: .07; } }
 :root[data-theme="dark"] body::after { mix-blend-mode: screen; opacity: .07; }
-.wrap { max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+.wrap { max-width: 1360px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
 button { font: inherit; color: inherit; cursor: pointer; }
 :focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
 [hidden] { display: none !important; }
@@ -95,7 +95,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* game */
 .game { display: grid; gap: 14px; }
-@media (min-width: 900px) { .game { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: start; } .panel { position: sticky; top: 14px; } .game .prompt { order: 0; } }
+@media (min-width: 900px) { .game { grid-template-columns: minmax(0, 1.75fr) minmax(300px, 1fr); align-items: start; } .panel { position: sticky; top: 14px; } .game .prompt { order: 0; } }
 .prompt { border: 3px solid var(--ink); background: var(--paper-2); box-shadow: 7px 7px 0 var(--blue); padding: 14px 16px; display: grid; gap: 6px; }
 .prompt .q { font-weight: 900; font-stretch: 118%; text-transform: uppercase; font-size: clamp(24px, 6.4vw, 34px); line-height: 1; letter-spacing: -.01em; text-wrap: balance; }
 .prompt .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
@@ -104,7 +104,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .timer.low i { background: var(--pink); }
 .secs { font-family: var(--f-mono); font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums; }
 .globe-wrap { position: relative; display: grid; justify-items: center; }
-.globe { width: min(100%, 620px); aspect-ratio: 1; display: block; touch-action: none; cursor: crosshair; }
+@media (max-width: 899px) { .game .globe-wrap { margin-inline: -12px; } .game .globe { width: min(100%, calc(100vh - 230px)); } }
+.globe { width: min(100%, 880px, calc(100vh - 110px)); min-width: min(100%, 340px); aspect-ratio: 1; display: block; touch-action: none; cursor: crosshair; }
 .zoom { position: absolute; right: 4px; bottom: 6%; display: grid; gap: 6px; }
 .zoom button { width: 42px; height: 42px; border: 3px solid var(--ink); background: var(--paper-2); font-weight: 900; font-size: 22px; line-height: 1; box-shadow: 3px 3px 0 var(--ink); }
 .zoom button:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
@@ -305,6 +306,30 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .namebox div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; }
 .namebox input { font: inherit; font-weight: 700; padding: 10px 12px; border: 3px solid var(--ink); background: var(--paper); color: var(--ink); border-radius: 0; min-width: 0; }
 .namebox .btn { width: auto; padding: 8px 16px; font-size: 14px; box-shadow: 4px 4px 0 var(--pink); }
+
+/* feedback */
+.mast-r { display: flex; align-items: center; gap: 12px; }
+.fbbtn { display: inline-flex; align-items: center; gap: 6px; background: var(--paper-2); border: 2px solid var(--ink); padding: 5px 10px; font-weight: 800; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; box-shadow: 2px 2px 0 var(--pink); }
+.fbbtn:active { transform: translate(2px, 2px); box-shadow: none; }
+.fbbtn svg { width: 16px; height: 16px; }
+@media (max-width: 520px) { .fbbtn span { display: none; } .fbbtn { padding: 5px 7px; } }
+.moods { display: flex; gap: 10px; }
+.moods button { font-size: 30px; line-height: 1; padding: 8px 10px; background: var(--paper-2); border: 3px solid var(--ink); filter: grayscale(.6); opacity: .7; transition: transform .1s; }
+.moods button[aria-checked="true"] { filter: none; opacity: 1; background: var(--yellow); transform: translateY(-3px) rotate(-4deg); box-shadow: 3px 3px 0 var(--ink); }
+.modal textarea { font: inherit; font-weight: 600; font-size: 16px; padding: 12px; border: 3px solid var(--ink); background: var(--paper-2); color: var(--ink); resize: vertical; border-radius: 0; min-height: 100px; }
+
+/* answer reports on the end screen */
+.arow { grid-template-columns: 34px minmax(0, 1fr) 12px 40px auto !important; }
+.fixbtn { background: none; border: 2px solid var(--ink); padding: 3px 8px; font-family: var(--f-mono); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; color: var(--ink); }
+.fixbtn:hover:not([disabled]) { background: var(--yellow); color: #1C1E3A; }
+.fixbtn[disabled] { opacity: .55; border-style: dashed; cursor: default; }
+.fixbtn.add { border-color: var(--green); }
+.fixbox { border-top: 2px solid var(--ink); padding: 10px 12px 12px; display: grid; gap: 8px; }
+.fixbox .k { padding: 0; }
+.fixrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; font-size: 14px; }
+.fixrow select { flex: 1; min-width: 0; font: inherit; font-weight: 600; font-size: 14px; padding: 6px 8px; border: 2px solid var(--ink); background: var(--paper-2); color: var(--ink); border-radius: 0; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 420px) { .arow { grid-template-columns: 30px minmax(0, 1fr) 36px auto !important; } .arow .dot { display: none; } }
 .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%) rotate(-1deg); background: var(--yellow); color: #1C1E3A; font-weight: 800; padding: 10px 16px; box-shadow: 4px 4px 0 #1C1E3A; z-index: 60; text-align: center; max-width: 90vw; }
 .loading { padding: 80px 0; text-align: center; font-family: var(--f-mono); color: var(--muted); }
 @media (max-width: 420px) { .pts { font-size: 44px; } .lock { padding: 0 12px; } }
@@ -345,7 +370,7 @@ async function api(path, body) {
   const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 6000);
   try {
     const r = await fetch(path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: ctl.signal } : { signal: ctl.signal });
-    if (!r.ok) throw new Error(String(r.status));
+    if (!r.ok) { const e = new Error(String(r.status)); e.status = r.status; throw e; }
     return await r.json();
   } finally { clearTimeout(t); }
 }
@@ -371,39 +396,143 @@ function toast(msg) { document.querySelectorAll('.toast').forEach(t => t.remove(
 const tierOf = share => TIERS.find(t => share < t.max);
 
 /* ---------- prompts: only things you can't read off the globe ---------- */
+// Hand-checked answer lists for trivia prompts (ISO country codes). England counts as GB.
+const SETS = {
+  left: 'AG AU BS BD BB BT BW BN CY DM FJ GD GY IN ID IE JM JP KE KI LS MW MY MV MT MU MZ NA NR NP NZ PK PG KN LC VC WS SC SG SB ZA LK SR SZ TZ TH TL TO TT TV UG GB ZM ZW',
+  summer: 'US GR FR GB SE BE NL DE FI AU IT JP MX CA RU KR ES CN BR',
+  winter: 'FR CH US DE NO IT AT JP CA BA RU KR CN',
+  wcHost: 'UY IT FR BR CH SE CL GB MX DE AR ES US KR JP ZA RU QA',
+  wcWin: 'BR DE IT AR FR UY GB ES',
+  monarchy: 'AD BH BE BT BN KH DK SZ JP JO KW LS LI LU MY MC MA NL NO OM QA SA ES SE TH TO AE GB VA AG AU BS BZ CA GD JM NZ PG KN LC VC SB TV',
+  eu: 'AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE',
+  nato: 'AL BE BG CA HR CZ DK EE FI FR DE GR HU IS IT LV LT LU ME NL MK NO PL PT RO SK SI ES SE TR GB US',
+  opec: 'DZ CG GQ GA IR IQ KW LY NG SA AE VE',
+  nukes: 'US RU CN FR GB IN PK KP IL',
+  unsc: 'US RU CN FR GB',
+  commonwealth: 'AG AU BS BD BB BZ BW BN CM CA CY DM SZ FJ GA GM GH GD GY IN JM KE KI LS MW MY MV MT MU MZ NA NR NZ NG PK PG RW KN LC VC WS SC SL SG SB ZA LK TZ TG TO TT TV UG GB VU ZM',
+  soviet: 'AM AZ BY EE GE KZ KG LV LT MD RU TJ TM UA UZ',
+  yugo: 'SI HR BA RS ME MK XK',
+  cyrillic: 'RU BY UA BG RS MK MN KZ KG TJ ME BA',
+  penguins: 'AR CL AU NZ ZA NA EC PE',
+  f1: 'AU CN JP BH SA US IT MC ES CA AT GB BE HU NL AZ SG MX BR QA AE',
+  big: 'CN IN US ID PK NG BR BD RU ET MX JP EG PH CD VN',
+  tiny: 'AD AG BS BB BZ BT BN CV KM DM FJ GD GY IS KI LI LU MV MT MH FM MC ME NR PW KN LC VC WS SM ST SC SB SR TO TV VU VA',
+  capNotBiggest: 'US CA AU BR TR CH NZ PK NG CI TZ MA VN CN KZ EC ZA MM AE BZ MT LI BJ BO PH',
+  peak5000: 'NP CN PK IN BT AF TJ KG KZ AR CL BO PE EC CO TZ RU GE MX US CA IR TR MM KE UG CD',
+};
+for (const k in SETS) SETS[k] = new Set(SETS[k].split(' '));
+const CATS = ['language', 'money', 'flag', 'capital', 'name', 'world'];
 function buildPrompts() {
   const P = [];
   const add = (cat, text, f, min = 4, max = 75) => { const n = POOL.filter(f).length; if (n >= min && n <= max) P.push({ id: cat + ':' + text, cat, text, f }); };
+  const inSet = k => c => SETS[k].has(c.code);
+  // language
   for (const L of ['English', 'French', 'Arabic', 'Spanish', 'Portuguese', 'Russian', 'German', 'Swahili', 'Italian'])
     add('language', `${L} is an official language`, c => c.languages.includes(L));
+  add('language', 'Has 3 or more official languages', c => c.languages.length >= 3);
+  add('language', 'Uses the Cyrillic alphabet', inSet('cyrillic'));
+  // money
   add('money', 'Pays in euros', c => c.currencies.includes('Euro'));
   add('money', 'Uses the US dollar', c => c.currencies.includes('United States dollar'));
   for (const w of ['franc', 'dollar', 'peso', 'dinar', 'rupee', 'pound', 'shilling', 'dirham'])
     add('money', `Its money is called a ${w}`, c => c.currencies.some(x => x.toLowerCase().includes(w)));
   add('money', 'Its money is a riyal or rial', c => c.currencies.some(x => /riyal|rial/i.test(x)));
   add('money', 'Its money is a krona or krone', c => c.currencies.some(x => /kron/i.test(x)));
+  add('money', 'Uses a CFA franc', c => c.currencies.some(x => x.includes('CFA')));
+  add('money', 'Uses the Eastern Caribbean dollar', c => c.currencies.includes('Eastern Caribbean dollar'));
+  add('money', 'Uses more than one currency', c => c.currencies.length >= 2);
+  // flag
   const has = (c, col, m = .04) => (c.flagFrac[col] || 0) >= m, none = (c, col) => (c.flagFrac[col] || 0) < .01;
+  const cols = c => Object.entries(c.flagFrac).filter(([, v]) => v >= .02).map(([k]) => k).sort().join(' ');
   for (const col of ['black', 'orange', 'green', 'yellow']) add('flag', `Flag has ${col} on it`, c => has(c, col));
   add('flag', 'Flag has no red at all', c => none(c, 'red'));
   add('flag', 'Flag uses only two colors', c => Object.values(c.flagFrac).filter(v => v >= .02).length === 2);
+  add('flag', 'Flag uses exactly three colors', c => Object.values(c.flagFrac).filter(v => v >= .02).length === 3);
   add('flag', 'Flag has red, yellow and green', c => has(c, 'red') && has(c, 'yellow') && has(c, 'green'));
+  add('flag', 'Flag is only red and white', c => cols(c) === 'red white');
+  add('flag', 'Flag is only blue and white', c => cols(c) === 'blue white');
+  add('flag', 'Flag has blue and yellow', c => has(c, 'blue') && has(c, 'yellow'));
+  add('flag', 'Flag has black and yellow', c => has(c, 'black') && has(c, 'yellow'));
+  add('flag', 'Flag has green but no red', c => has(c, 'green') && none(c, 'red'));
   add('flag', 'Flag has a crescent moon', c => CRESCENT.has(c.code));
   add('flag', 'Flag has the Union Jack', c => UNION_JACK.has(c.code));
+  // capital
   for (const L of 'ABCDGKLMPST') add('capital', `Capital starts with “${L}”`, c => norm(c.capital)[0] === L.toLowerCase(), 5, 22);
   add('capital', 'Capital name is two or more words', c => norm(c.capital).trim().includes(' '));
   add('capital', 'Capital starts with the same letter as the country', c => c.capital && norm(c.capital)[0] === norm(c.name)[0]);
+  add('capital', 'Capital has the country’s name in it', c => { const a = norm(c.capital).replace(/ /g, ''), b = norm(c.name).replace(/ /g, ''); return !!a && (a.includes(b) || b.includes(a)); });
+  add('capital', 'Capital is 4 letters or shorter', c => { const a = norm(c.capital); return !!a && !a.includes(' ') && a.length <= 4; });
+  add('capital', 'Capital is 10 letters or longer', c => norm(c.capital).replace(/ /g, '').length >= 10);
+  add('capital', 'Capital ends in “-a”', c => norm(c.capital).trim().endsWith('a'), 5, 40);
+  add('capital', 'Capital isn’t the biggest city', inSet('capNotBiggest'));
+  // name
   for (const L of 'ABCGLMNST') add('name', `Name starts with “${L}”`, c => norm(c.name)[0] === L.toLowerCase(), 5, 22);
   add('name', 'Name ends in “-stan”', c => norm(c.name).endsWith('stan'));
   add('name', 'Name ends in “-ia”', c => norm(c.name).endsWith('ia'));
   add('name', 'Name is 5 letters or shorter', c => !norm(c.name).includes(' ') && norm(c.name).length <= 5);
   add('name', 'Name has two or more words', c => norm(c.name).trim().includes(' '));
+  add('name', 'Name has three or more words', c => norm(c.name).trim().split(/\s+/).length >= 3);
   add('name', 'Name has the letter Z in it', c => norm(c.name).includes('z'));
   add('name', 'Name starts and ends with the same letter', c => { const n = norm(c.name).replace(/ /g, ''); return n[0] === n[n.length - 1]; });
+  add('name', 'Name has “land” in it', c => norm(c.name).includes('land'));
+  add('name', 'Name has a double letter, like “ss”', c => /(.)\1/.test(norm(c.name).replace(/ /g, '')));
+  add('name', 'Name has a direction in it', c => /\b(north|south|east|west)\b/.test(norm(c.name)));
+  add('name', 'Name has “Saint” or “São” in it', c => /\b(saint|sao)\b/.test(norm(c.name)));
+  // world trivia
+  add('world', 'People drive on the left', inSet('left'));
+  add('world', 'Has hosted the Summer Olympics', inSet('summer'));
+  add('world', 'Has hosted the Winter Olympics', inSet('winter'));
+  add('world', 'Has hosted the men’s World Cup', inSet('wcHost'));
+  add('world', 'Has won the men’s World Cup', inSet('wcWin'));
+  add('world', 'Has a king, queen or other monarch', inSet('monarchy'));
+  add('world', 'Is in the European Union', inSet('eu'));
+  add('world', 'Is in NATO', inSet('nato'));
+  add('world', 'Is in OPEC', inSet('opec'));
+  add('world', 'Has nuclear weapons', inSet('nukes'));
+  add('world', 'Has a permanent seat on the UN Security Council', inSet('unsc'));
+  add('world', 'Is in the Commonwealth', inSet('commonwealth'));
+  add('world', 'Was part of the Soviet Union', inSet('soviet'));
+  add('world', 'Was part of Yugoslavia', inSet('yugo'));
+  add('world', 'Wild penguins live there', inSet('penguins'));
+  add('world', 'Hosts a Formula 1 race', inSet('f1'));
+  add('world', 'More than 100 million people live there', inSet('big'));
+  add('world', 'Fewer than 1 million people live there', inSet('tiny'));
+  add('world', 'Has a mountain over 5,000 m', inSet('peak5000'));
   return P;
 }
+// Practice: any 5 categories, any prompts.
 function pickPrompts(seed) {
-  const r = mulberry(seed), cats = shuffle(['language', 'money', 'flag', 'capital', 'name'], r);
+  const r = mulberry(seed), cats = shuffle(CATS.slice(), r).slice(0, 5);
   return cats.map(cat => { const list = PROMPTS.filter(p => p.cat === cat); return list[Math.floor(r() * list.length)].id; });
+}
+// Daily: every category walks through all of its prompts in a shuffled order before any prompt comes back,
+// and a new shuffle never starts with the prompt the last one ended on. Same date = same prompts for everyone.
+const ROT = {};
+function rotation(cat, k) {
+  // each pass is a fresh shuffle, but prompts from the end of the last pass are pushed to the back of the new one,
+  // so the same prompt never comes back within about half a pass
+  const list = PROMPTS.filter(p => p.cat === cat).map(p => p.id), K = list.length, g = Math.floor(K / 2);
+  const cycle = Math.floor(k / K), memo = ROT[cat] || (ROT[cat] = []);
+  for (let c = memo.length; c <= cycle; c++) {
+    let perm = shuffle(list.slice(), mulberry(hashStr('uncharted:' + cat + ':' + c)));
+    if (c > 0) { const tail = new Set(memo[c - 1].slice(K - g)); perm = perm.filter(id => !tail.has(id)).concat(perm.filter(id => tail.has(id))); }
+    memo.push(perm);
+  }
+  return memo[cycle][k % K];
+}
+const DAYSETS = [], SEEN = new Set();
+function dailyPrompts(key) {
+  const n = Math.max(0, dayNo(key));
+  // build every day from the first one, so a full set of 5 can never come back:
+  // if a day would match an earlier day exactly, its trivia prompt is swapped for another
+  for (let d = DAYSETS.length; d <= n; d++) {
+    // trivia, flag, capital and name every day; language and money take turns
+    const slots = [['world', d], ['flag', d], ['capital', d], ['name', d], d % 2 ? ['language', (d - 1) / 2] : ['money', d / 2]];
+    const ids = slots.map(([cat, k]) => rotation(cat, k));
+    for (let bump = 1; SEEN.has(ids.slice().sort().join('|')) && bump < 20; bump++) ids[0] = rotation('world', d + bump * 5);
+    SEEN.add(ids.slice().sort().join('|')); DAYSETS.push(ids);
+  }
+  return shuffle(DAYSETS[n].slice(), mulberry(hashStr('uncharted-order:' + key)));
 }
 const promptById = id => PROMPTS.find(p => p.id === id);
 
@@ -661,9 +790,9 @@ async function sendScore(total) {
 
 /* ---------- home ---------- */
 function mast(right, ingame = false) {
-  return `<header class="mast ${ingame ? 'ingame' : ''}"><button class="logobtn" id="goHome" aria-label="Back to home"><canvas id="mini"></canvas><span class="logo">Un<span>charted</span></span></button><div class="meta" id="meta">${right}</div></header>`;
+  return `<header class="mast ${ingame ? 'ingame' : ''}"><button class="logobtn" id="goHome" aria-label="Back to home"><canvas id="mini"></canvas><span class="logo">Un<span>charted</span></span></button><div class="mast-r"><div class="meta" id="meta">${right}</div><button class="fbbtn" id="fbBtn" aria-label="Send feedback"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg><span>Feedback</span></button></div></header>`;
 }
-function wireMast() { document.getElementById('goHome').onclick = home; makeGlobe(document.getElementById('mini'), { mini: true, spin: true }); }
+function wireMast() { document.getElementById('fbBtn').onclick = feedback; document.getElementById('goHome').onclick = home; makeGlobe(document.getElementById('mini'), { mini: true, spin: true }); }
 function playersToday(key) { return REMOTE.day === key ? REMOTE.players : 0; }
 function home() {
   clearInterval(tick);
@@ -692,6 +821,33 @@ function refreshHome() {
   else document.getElementById('play').onclick = () => start('daily');
   document.getElementById('homeBoard').innerHTML = dbState === 'live' ? `${n} ${n === 1 ? 'player has' : 'players have'} finished today · same prompts for everyone`
     : dbState === 'off' ? 'Couldn’t reach the scoreboard. You can still play' : 'Same prompts for everyone today';
+}
+
+/* ---------- feedback ---------- */
+function feedback() {
+  document.querySelectorAll('.modal,.modal-bg').forEach(x => x.remove());
+  const bg = document.createElement('div'); bg.className = 'modal-bg';
+  const m = document.createElement('section'); m.className = 'modal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-labelledby', 'fbTitle');
+  let rating = null;
+  m.innerHTML = `
+    <h2 id="fbTitle">Feedback</h2>
+    <div class="moods" role="radiogroup" aria-label="How do you like it?">${['😍', '🙂', '😐', '🙁'].map((e, i) => `<button type="button" role="radio" aria-checked="false" data-r="${i}">${e}</button>`).join('')}</div>
+    <textarea id="fbText" rows="4" maxlength="1000" placeholder="Bugs, ideas, wrong answers, anything"></textarea>
+    <div class="btnrow"><button class="btn alt" id="fbCancel" type="button">Cancel</button><button class="btn" id="fbSend" type="button">Send</button></div>`;
+  document.body.append(bg, m);
+  const close = () => { bg.remove(); m.remove(); };
+  m.querySelectorAll('.moods button').forEach(b => b.onclick = () => { rating = +b.dataset.r; m.querySelectorAll('.moods button').forEach(x => x.setAttribute('aria-checked', String(x === b))); });
+  bg.onclick = close; document.getElementById('fbCancel').onclick = close;
+  m.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  document.getElementById('fbSend').onclick = async () => {
+    const message = document.getElementById('fbText').value.trim();
+    if (!message && rating === null) { toast('Write something or pick a face'); return; }
+    const btn = document.getElementById('fbSend'); btn.disabled = true; btn.textContent = 'Sending…';
+    const screen = document.querySelector('.endgrid') ? 'end' : document.querySelector('.game') ? 'round ' + ((S?.i ?? 0) + 1) : 'home';
+    try { await api('/api/feedback', { player: PLAYER, rating, message, screen }); close(); toast('Thanks! Feedback sent'); }
+    catch (e) { btn.disabled = false; btn.textContent = 'Send'; toast(e.status === 429 ? 'You just sent one. Try again in 30 seconds' : 'Couldn’t send it. Try again in a bit'); }
+  };
+  document.getElementById('fbText').focus();
 }
 
 /* ---------- how to play ---------- */
@@ -726,13 +882,13 @@ function howTo(onStart) {
 }
 
 /* ---------- game ---------- */
-function restore(key, day) { return { mode: 'daily', key, prompts: pickPrompts(hashStr('cmiyc4:' + key)), i: day.picks.length, picks: day.picks.slice(), valid: day.valid.slice(), pts: day.pts.slice(), shares: (day.shares || []).slice() }; }
+function restore(key, day) { return { mode: 'daily', key, prompts: dailyPrompts(key), i: day.picks.length, picks: day.picks.slice(), valid: day.valid.slice(), pts: day.pts.slice(), shares: (day.shares || []).slice() }; }
 function start(mode) {
   if (mode === 'daily' && start.ok) connect();
   // show the rules first unless the player turned them off
   if (!start.ok && !local.get('skipRules', false)) return howTo(() => { start.ok = true; start(mode); start.ok = false; });
   const key = dayKey();
-  if (mode === 'daily') { const mine = myDay(key); S = mine ? restore(key, mine) : { mode, key, prompts: pickPrompts(hashStr('cmiyc4:' + key)), i: 0, picks: [], valid: [], pts: [], shares: [] }; if (mine?.done) return endScreen(); }
+  if (mode === 'daily') { const mine = myDay(key); S = mine ? restore(key, mine) : { mode, key, prompts: dailyPrompts(key), i: 0, picks: [], valid: [], pts: [], shares: [] }; if (mine?.done) return endScreen(); }
   else S = { mode, key, prompts: pickPrompts((Math.random() * 2 ** 32) >>> 0), i: 0, picks: [], valid: [], pts: [], shares: [] };
   round();
 }
@@ -907,7 +1063,16 @@ function endScreen() {
     if (open) { eg.setFills(fills); return; }
     const p = promptById(S.prompts[i]), st = roundStats(i, p), mine = S.picks[i];
     const ranked = st.valid.map(v => ({ c: v, s: st.share(v.code) })).sort((x, y) => y.s - x.s);
-    box.innerHTML = `<div class="k">${st.valid.length} answers${S.mode === 'daily' && st.real >= 5 ? '' : ' · early estimate'}</div>` + ranked.map(x => `<div class="arow ${x.c.code === mine ? 'me' : ''}"><img src="${x.c.flag}" alt=""><span>${esc(x.c.name)}</span><span class="dot ${tierOf(x.s).cls}"></span><em>${Math.max(1, Math.round(x.s * 100))}%</em></div>`).join('');
+    const wrongPick = mine && !S.valid[i] ? BY[mine] : null;
+    const others = POOL.filter(c => !st.valid.includes(c)).sort((a, b) => a.name.localeCompare(b.name));
+    box.innerHTML = `<div class="k">${st.valid.length} answers${S.mode === 'daily' && st.real >= 5 ? '' : ' · early estimate'}</div>`
+      + ranked.map(x => `<div class="arow ${x.c.code === mine ? 'me' : ''}"><img src="${x.c.flag}" alt=""><span>${esc(x.c.name)}</span><span class="dot ${tierOf(x.s).cls}"></span><em>${Math.max(1, Math.round(x.s * 100))}%</em>${reportBtn(p, x.c, 'remove')}</div>`).join('')
+      + `<div class="fixbox"><div class="k">Think we got one wrong?</div>
+          ${wrongPick ? `<div class="fixrow"><span>You picked <b>${esc(wrongPick.name)}</b>.</span>${reportBtn(p, wrongPick, 'add', 'It should count')}</div>` : ''}
+          <form class="fixrow suggest"><label class="sr" for="sg${i}">Missing a country?</label><select id="sg${i}"><option value="">Missing a country? Pick it…</option>${others.map(c => `<option value="${c.code}">${esc(c.name)}</option>`).join('')}</select><button class="fixbtn" type="submit">Suggest</button></form>
+        </div>`;
+    box.querySelectorAll('[data-report]').forEach(b => b.onclick = e => { e.stopPropagation(); sendReport(p, BY[b.dataset.code], b.dataset.report, b); });
+    box.querySelector('.suggest').onsubmit = e => { e.preventDefault(); const sel = box.querySelector('select'); if (!sel.value) { toast('Pick a country first'); return; } sendReport(p, BY[sel.value], 'add', e.submitter || box.querySelector('.suggest .fixbtn')); };
     box.hidden = false; btn.setAttribute('aria-expanded', 'true'); btn.textContent = 'Hide answers ▾';
     const f = {}; st.valid.forEach(v => f[v.code] = cssVar('--yellow')); if (mine) f[mine] = tierColor(i); eg.setFills(f);
     const c = BY[mine] || st.valid[0]; eg.flyTo(c.lng, c.lat, 1);
@@ -920,6 +1085,25 @@ function endScreen() {
     const cd = setInterval(() => { const el = document.getElementById('countdown'); if (!el) return clearInterval(cd); el.textContent = untilTomorrow(); }, 30000);
   }
   updateBeat();
+}
+// players can flag an answer that shouldn't count, or a country that should; the owner reviews these
+function reportBtn(p, c, verdict, label) {
+  const done = (local.get('reported', {}))[verdict + '|' + p.id + '|' + c.code];
+  return `<button class="fixbtn ${verdict}" type="button" data-report="${verdict}" data-code="${c.code}" ${done ? 'disabled' : ''} aria-label="${verdict === 'remove' ? `Report that ${esc(c.name)} shouldn't count` : `Report that ${esc(c.name)} should count`}">${done ? 'Reported ✓' : label || 'Doesn’t fit?'}</button>`;
+}
+async function sendReport(p, c, verdict, btn) {
+  const key = verdict + '|' + p.id + '|' + c.code, mem = local.get('reported', {});
+  if (mem[key]) { toast('You already reported that'); return; }
+  if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
+  try {
+    await api('/api/report', { player: PLAYER, prompt: p.text, code: c.code, name: c.name, verdict });
+    mem[key] = 1; local.set('reported', mem);
+    if (btn && btn.classList.contains('fixbtn') && btn.closest('.arow, .fixrow:not(.suggest)')) btn.textContent = 'Reported ✓'; else if (btn) { btn.disabled = false; btn.textContent = 'Suggest'; }
+    toast(verdict === 'add' ? `Thanks! We’ll check if ${c.name} should count` : `Thanks! We’ll check ${c.name}`);
+  } catch {
+    if (btn) { btn.disabled = false; btn.textContent = verdict === 'remove' ? 'Doesn’t fit?' : btn.closest('.suggest') ? 'Suggest' : 'It should count'; }
+    toast('Couldn’t send it. Try again in a bit');
+  }
 }
 function updateBeat() {
   const el = document.getElementById('beatPct'); if (!el) return;

@@ -37,6 +37,8 @@ Until enough people have played a prompt, rarity is estimated from how well-know
 - **Streaks and a passport** tracking every country you've ever gotten right
 - Works on phone and desktop, in light and dark mode
 - No sign-up: players just pick a nickname for the leaderboard
+- Feedback button on every screen, readable from a private link
+- Players can report answers they think are wrong from the end screen; reports are tallied for review
 
 ## Tech
 
@@ -56,6 +58,8 @@ isles.json          full-detail shapes for small and island countries
 api/day.js          GET  today's pick counts, player count and leaderboard
 api/pick.js         POST one right answer (counted once per player per prompt)
 api/score.js        POST a final score and nickname, returns the leaderboard
+api/feedback.js     POST player feedback; GET feedback and answer reports with your FEEDBACK_KEY
+api/report.js       POST a report that an answer should or shouldn't count
 api/_redis.js       shared Redis helpers and input checks
 ```
 
@@ -77,7 +81,7 @@ npx vercel dev
 
 See [DEPLOY.md](DEPLOY.md) for a click-by-click guide. You need a free GitHub account, a free Vercel account and the free Upstash Redis plan, and it takes about 10 minutes.
 
-The API reads `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`, or the `KV_REST_API_URL` and `KV_REST_API_TOKEN` names that Vercel's integration may add. Each day's data expires after 35 days.
+The API reads `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`, or the `KV_REST_API_URL` and `KV_REST_API_TOKEN` names that Vercel's integration may add. Each day's data expires after 35 days. Set `FEEDBACK_KEY` to read feedback at `/api/feedback?key=...`.
 
 ## Credits
 
