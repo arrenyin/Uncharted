@@ -1,0 +1,6 @@
+{
+  "name": "uncharted",
+  "private": true,
+  "type": "module",
+  "description": "Uncharted: a daily geography game where rarer picks score more."
+}
